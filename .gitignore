@@ -1,0 +1,8 @@
+.env
+.DS_Store
+selftest.mp4
+shorts/*/clips/
+shorts/*/frames/
+shorts/*/audio/
+shorts/*/*.mp4
+__pycache__/

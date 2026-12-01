@@ -1,0 +1,13 @@
+{
+  "title": "How a [unlikely person] [destroyed] [huge thing]",
+  "characters": [
+    {"id": "lead", "design": "~40 words: age, build, face, hair, outfit colours, signature prop"},
+    {"id": "villain", "design": "..."}
+  ],
+  "shots": [
+    {"id": 1, "line": "Exact narration words for this shot.", "chars": ["lead"],
+     "frame": "camera + composition + action + setting + light",
+     "motion": "slow push-in, hair and cloth sway, no camera shake, no text, keep character design consistent",
+     "clip": "clips/01.mp4", "in": 0.0}
+  ]
+}
