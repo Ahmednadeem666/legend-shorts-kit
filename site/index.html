@@ -131,7 +131,7 @@
 
   <div class="stage">
     <div class="phone"><div class="screen" id="screen">
-      <video id="demo" poster="poster.jpg" autoplay muted loop playsinline preload="metadata"><source src="demo.mp4" type="video/mp4"></video>
+      <video id="demo" poster="poster.jpg?v=2" autoplay muted loop playsinline preload="metadata"><source src="demo.mp4?v=2" type="video/mp4"></video>
       <button class="snd" id="snd" type="button" aria-label="Turn sound on"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path id="sndw" d="m22 9-6 6M16 9l6 6"/></svg><span id="sndt">Tap for sound</span></button>
       <div class="mock" aria-hidden="true">
         <div class="ridge"></div><div class="gatehouse"><i></i></div><div class="ridge r2"></div>
@@ -303,10 +303,16 @@
     document.getElementById('sndw').setAttribute('d', vid.muted ? 'm22 9-6 6M16 9l6 6' : 'M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13');
     snd.setAttribute('aria-label', vid.muted ? 'Turn sound on' : 'Turn sound off');
   });
-  src.addEventListener('error', live);
-  vid.addEventListener('error', live);
+  // one retry with a fresh URL (beats any stale cached 404) before falling back to the mock
+  var retried = false;
+  function fail() {
+    if (!retried) { retried = true; src.src = 'demo.mp4?r=' + Date.now(); vid.load(); var pr = vid.play(); if (pr && pr.catch) pr.catch(function () {}); return; }
+    live();
+  }
+  src.addEventListener('error', fail);
+  vid.addEventListener('error', fail);
   if (location.protocol === 'file:' || !vid.canPlayType('video/mp4')) live();
-  setTimeout(function () { if (vid.readyState === 0 && vid.networkState === 3) live(); }, 1500);
+  setTimeout(function () { if (vid.readyState === 0 && vid.networkState === 3) fail(); }, 4000);
 })();
 </script>
 </body>
