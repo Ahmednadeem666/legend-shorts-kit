@@ -47,6 +47,9 @@
   .cap.pop{animation:pop .12s ease-out}
   @keyframes pop{from{transform:scale(.88)}to{transform:scale(1)}}
   .live .mock{display:block}
+  .snd{position:absolute;right:12px;top:12px;z-index:3;display:flex;align-items:center;gap:6px;border:0;border-radius:99px;padding:8px 12px;background:rgba(0,0,0,.55);color:#fff;font:600 12.5px Inter,sans-serif;cursor:pointer;backdrop-filter:blur(6px)}
+  .snd:hover{background:rgba(0,0,0,.75)}
+  .live .snd{display:none}
   .vcap{font:500 12px "JetBrains Mono",monospace;color:var(--dim);margin-top:16px;letter-spacing:.04em;text-align:center}
 
   /* lock card */
@@ -129,13 +132,14 @@
   <div class="stage">
     <div class="phone"><div class="screen" id="screen">
       <video id="demo" poster="poster.jpg" autoplay muted loop playsinline preload="metadata"><source src="demo.mp4" type="video/mp4"></video>
+      <button class="snd" id="snd" type="button" aria-label="Turn sound on"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path id="sndw" d="m22 9-6 6M16 9l6 6"/></svg><span id="sndt">Tap for sound</span></button>
       <div class="mock" aria-hidden="true">
         <div class="ridge"></div><div class="gatehouse"><i></i></div><div class="ridge r2"></div>
         <div class="cap" id="cap">They couldn't</div>
       </div>
     </div></div>
   </div>
-  <div class="vcap" id="vcap">↑ 9:16, 24fps, a new shot every 2–3 sec, captions on every word.</div>
+  <div class="vcap" id="vcap">↑ This is the format. 9:16, a new shot every 2–3 sec, captions on every word.</div>
 
   <section class="gate" id="get">
     <div class="gate-in" id="gate">
@@ -291,6 +295,14 @@
       cap.classList.remove('pop'); void cap.offsetWidth; cap.classList.add('pop');
     }, 750);
   }
+  var snd = document.getElementById('snd');
+  snd.addEventListener('click', function () {
+    vid.muted = !vid.muted;
+    if (!vid.muted) { vid.currentTime = 0; var pr = vid.play(); if (pr && pr.catch) pr.catch(function () {}); }
+    document.getElementById('sndt').textContent = vid.muted ? 'Tap for sound' : 'Sound on';
+    document.getElementById('sndw').setAttribute('d', vid.muted ? 'm22 9-6 6M16 9l6 6' : 'M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13');
+    snd.setAttribute('aria-label', vid.muted ? 'Turn sound on' : 'Turn sound off');
+  });
   src.addEventListener('error', live);
   vid.addEventListener('error', live);
   if (location.protocol === 'file:' || !vid.canPlayType('video/mp4')) live();
